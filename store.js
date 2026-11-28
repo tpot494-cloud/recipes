@@ -91,13 +91,38 @@
     return { recipe, problems, needsServes: !recipe.serves };
   }
 
+  /** Finds the JSON inside whatever was pasted: a whole chat reply, a .md doc, or bare JSON.
+      Prefers a ```json code block that mentions "recipe-app"; otherwise takes the first { or [ to its matching end. */
+  function extractJson(text) {
+    let s = String(text || '').replace(/^\uFEFF/, '').trim();
+    if (!s) return '';
+    const blocks = [...s.matchAll(/```[a-zA-Z]*\s*\n([\s\S]*?)```/g)].map((m) => m[1].trim());
+    const block = blocks.find((b) => b.includes('recipe-app')) || blocks.find((b) => /^[\[{]/.test(b));
+    if (block) return block;
+    const start = s.search(/[\[{]/);
+    if (start < 0) return s;
+    let depth = 0, inStr = false, esc = false;
+    for (let i = start; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true;
+      else if (c === '{' || c === '[') depth++;
+      else if (c === '}' || c === ']') { depth--; if (depth === 0) return s.slice(start, i + 1); }
+    }
+    return s.slice(start);
+  }
+
   /** Reads pasted text or file text. Returns {kind, items:[{recipe, problems, needsServes, dupOf}], problems[], backup?} */
   function parseImport(text) {
     let data;
-    const t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    const t = extractJson(text);
     if (!t) throw new Error('Nothing to import — the paste was empty.');
     try { data = JSON.parse(t); }
-    catch (e) { throw new Error('That isn’t valid JSON, so nothing was imported. Make sure you copied the whole code block.'); }
+    catch (e) {
+      // Notes apps sometimes turn straight quotes into curly ones; try once with them straightened.
+      try { data = JSON.parse(t.replace(/[\u201C\u201D]/g, '"')); } catch (e2) { data = undefined; }
+    }
+    if (data === undefined) { throw new Error('That isn’t valid JSON, so nothing was imported. Make sure you copied the whole code block.'); }
     if (Array.isArray(data)) data = { format: FILE_FORMAT, version: 1, kind: 'recipes', recipes: data };
     if (data && !data.format && (data.ingredients || data.name)) data = { format: FILE_FORMAT, version: 1, kind: 'recipes', recipes: [data] };
     if (!data || data.format !== FILE_FORMAT) throw new Error('This file isn’t from the Recipe app (it has no "format": "recipe-app").');

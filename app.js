@@ -1,6 +1,6 @@
 /* app.js — picks the screen from the address (#/...), draws the tab bar, registers offline support. */
 (function (g) {
-  g.RA_VERSION = '1.0.0';
+  g.RA_VERSION = '1.0.1';
   const S = g.RAStore, { I } = g.RAUI;
   let current = null;
 

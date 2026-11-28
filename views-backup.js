@@ -99,8 +99,8 @@
         <div class="row" style="padding:12px 14px;border-bottom:1px solid var(--line)"><span class="stack" style="flex:1;gap:2px"><span style="font-size:15px;font-weight:600">Back up everything</span>
           <span class="tiny" style="color:${st.settings.lastBackup ? 'var(--muted)' : 'var(--warn)'};font-weight:600">${ago(st.settings.lastBackup)}</span></span><button class="btn small primary" id="bk">Back up now</button></div>
         <div class="row" style="padding:12px 14px;border-bottom:1px solid var(--line)"><span class="stack" style="flex:1;gap:2px"><span style="font-size:15px;font-weight:600">Share recipes</span><span class="tiny muted">Pick several and send one file</span></span><button class="btn small" id="pick">Choose</button></div>
-        <div class="row" style="padding:12px 14px"><span class="stack" style="flex:1;gap:2px"><span style="font-size:15px;font-weight:600">Import recipes</span><span class="tiny muted">Paste JSON, or pick a file or backup</span></span>
-          <button class="btn small" id="paste">Paste</button><button class="btn small" id="fileBtn">File</button><input type="file" id="file" accept=".json,application/json,text/plain" class="hidden"></div>
+        <div class="row" style="padding:12px 14px"><span class="stack" style="flex:1;gap:2px"><span style="font-size:15px;font-weight:600">Import recipes</span><span class="tiny muted">Paste JSON (a whole chat reply works), or pick a file</span></span>
+          <button class="btn small" id="paste">Paste</button><button class="btn small" id="fileBtn">File</button><input type="file" id="file" class="hidden"></div>
       </div>
       ${previewHtml()}
       <p class="tiny muted" style="margin:12px 20px 0;line-height:1.5">Importing only adds recipes. Restoring a full backup asks first, because it replaces everything on this phone.</p>

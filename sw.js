@@ -1,6 +1,6 @@
 /* sw.js — keeps a copy of the app on the phone so it opens offline.
    Change VERSION on every update: that's how installed apps know to refresh. */
-const VERSION = 'recipes-1.0.0';
+const VERSION = 'recipes-1.0.1';
 const FILES = ['./', 'index.html', 'styles.css', 'foods.js', 'units.js', 'store.js', 'ui.js',
   'views-list.js', 'views-recipe.js', 'views-edit.js', 'views-cook.js', 'views-shop.js', 'views-backup.js', 'app.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
